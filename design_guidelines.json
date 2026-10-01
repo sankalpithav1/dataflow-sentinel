@@ -1,0 +1,129 @@
+{
+  "project_name": "DataFlow Sentinel — BigQuery ETL & Data Quality Control Center",
+  "app_type": "enterprise_dashboard",
+  "theme": "enterprise_light_navy",
+  "typography": {
+    "heading_font": "Plus Jakarta Sans, Manrope, sans-serif",
+    "body_font": "Inter, -apple-system, sans-serif",
+    "code_font": "JetBrains Mono, Fira Code, monospace",
+    "font_imports": [
+      "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    ],
+    "hierarchy": {
+      "h1_page_title": "text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100",
+      "h2_section_title": "text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100",
+      "h3_card_title": "text-sm font-semibold text-slate-900 dark:text-slate-200 uppercase tracking-wider",
+      "body_regular": "text-sm text-slate-600 dark:text-slate-300 leading-relaxed",
+      "caption_mono": "font-mono text-xs text-slate-500 dark:text-slate-400"
+    }
+  },
+  "colors": {
+    "mode": "light_navy_primary",
+    "palette": {
+      "navy_dark": "#0B192C",
+      "navy_medium": "#1E3E62",
+      "navy_light": "#1E293B",
+      "brand_primary": "#2563EB",
+      "brand_primary_hover": "#1D4ED8",
+      "brand_accent": "#0EA5E9",
+      "bg_app": "#F8FAFC",
+      "bg_surface": "#FFFFFF",
+      "bg_surface_subtle": "#F1F5F9",
+      "border_subtle": "#E2E8F0",
+      "border_medium": "#CBD5E1",
+      "text_main": "#0F172A",
+      "text_muted": "#64748B",
+      "status": {
+        "success_bg": "#ECFDF5",
+        "success_text": "#047857",
+        "success_border": "#A7F3D0",
+        "warning_bg": "#FFFBEB",
+        "warning_text": "#B45309",
+        "warning_border": "#FDE68A",
+        "failed_bg": "#FEF2F2",
+        "failed_text": "#B91C1C",
+        "failed_border": "#FECACA",
+        "running_bg": "#EFF6FF",
+        "running_text": "#1D4ED8",
+        "running_border": "#BFDBFE"
+      }
+    },
+    "chart_colors": {
+      "pipeline_success": "#10B981",
+      "pipeline_failed": "#EF4444",
+      "pipeline_warning": "#F59E0B",
+      "dq_score_line": "#2563EB",
+      "data_volume_bar": "#3B82F6",
+      "null_distribution": "#F97316"
+    }
+  },
+  "layout_and_navigation": {
+    "sidebar": {
+      "width": "w-64",
+      "bg_color": "bg-[#0B192C]",
+      "text_color": "text-slate-300",
+      "active_item_bg": "bg-[#1E3E62] text-white font-medium border-l-4 border-blue-500",
+      "bottom_badge": "Environment: Demo / BigQuery-ready (bg-[#1E293B] text-emerald-400 font-mono text-xs p-3 rounded border border-slate-700)",
+      "navigation_items": [
+        {"id": "overview", "label": "Overview", "icon": "LayoutDashboard"},
+        {"id": "data-ingestion", "label": "Data Ingestion", "icon": "UploadCloud"},
+        {"id": "data-profiling", "label": "Data Profiling", "icon": "BarChart3"},
+        {"id": "etl-pipeline", "label": "ETL Pipeline", "icon": "Workflow"},
+        {"id": "data-quality", "label": "Data Quality", "icon": "ShieldCheck"},
+        {"id": "pipeline-monitor", "label": "Pipeline Monitor", "icon": "Activity"},
+        {"id": "bigquery-sql", "label": "BigQuery SQL", "icon": "Database"},
+        {"id": "pipeline-runs", "label": "Pipeline Runs", "icon": "History"}
+      ]
+    },
+    "header": {
+      "height": "h-16",
+      "bg_color": "bg-white/95 backdrop-blur-md border-b border-slate-200",
+      "cta_buttons": [
+        {"id": "run-demo-pipeline", "label": "Run Demo Pipeline", "variant": "primary", "icon": "Play"},
+        {"id": "upload-dataset", "label": "Upload Dataset", "label_secondary": "Upload CSV/JSON", "variant": "outline", "icon": "Upload"},
+        {"id": "interview-demo", "label": "Interview Demo", "variant": "secondary_navy", "icon": "Sparkles"}
+      ]
+    }
+  },
+  "key_components": {
+    "kpi_cards": {
+      "grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4",
+      "style": "bg-white p-4 rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-shadow",
+      "metrics": ["Pipelines", "Successful Runs", "Failed Runs", "Records Processed", "Data Quality Score", "Records Rejected"]
+    },
+    "architecture_diagram": {
+      "title": "Pipeline End-to-End Architecture",
+      "flow": ["Source Files (CSV/JSON)", "Raw / Landing Zone", "Validation Engine", "Transformation & Cleanse", "Deduplication", "Curated Mart", "BigQuery Warehouse", "Reporting / Analytics"],
+      "style": "flex items-center gap-2 overflow-x-auto p-4 bg-slate-900 text-white rounded-xl border border-slate-800"
+    },
+    "tables": {
+      "style": "w-full text-left border-collapse text-sm",
+      "header_style": "bg-slate-100 text-slate-700 font-semibold px-4 py-3 border-b border-slate-200",
+      "row_style": "hover:bg-slate-50/80 transition-colors border-b border-slate-100",
+      "features": ["Global Search Input", "Column Sorting", "Pagination Controls", "Status & Severity Badges", "Action Modals/Drawers"]
+    },
+    "sql_code_blocks": {
+      "bg": "bg-slate-950 text-slate-100 font-mono text-xs p-4 rounded-lg overflow-x-auto border border-slate-800 relative",
+      "features": ["Syntax Highlighted Display", "One-Click Copy Button", "Download SQL (.sql) File"]
+    }
+  },
+  "visual_enhancers": {
+    "borders": "1px solid #E2E8F0 for light cards; no extreme gradients",
+    "shadows": "shadow-sm for interactive elements, shadow-lg for modals & drawers",
+    "badge_styling": "px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5",
+    "toast_notifications": "Use Sonner library for operational pipeline alerts"
+  },
+  "instructions_to_main_agent": [
+    "Ensure all key buttons, inputs, tabs, table row actions, and modals include descriptive data-testid attributes (e.g. data-testid='run-demo-pipeline-btn').",
+    "Maintain strict enterprise light mode as default with deep navy navigation sidebar and high contrast text.",
+    "Support full interactive workflows for interview demo mode: clicking Run Demo Pipeline triggers realistic step-by-step progress, schema validation, quality checks, and BigQuery SQL generation.",
+    "Do NOT use transparent backgrounds for headers, dropdowns, or modals. Use solid bg-white or subtle backdrop-blur with opaque fallbacks.",
+    "Include sample built-in datasets (E-commerce Transactions, Healthcare Records, Financial Trades) and real CSV/JSON parsing for custom uploads."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "data_testid_rule": "MUST add data-testid to every interactive button, input, tab, badge filter, table action, modal close button.",
+    "no_transparent_overlays": "Ensure dropdown menus and modals have solid non-transparent backgrounds.",
+    "no_universal_transition": "Avoid transition: all. Use specific property transitions like transition-colors or transition-shadow.",
+    "code_language": "JavaScript / JSX files (.js / .jsx)"
+  }
+}
