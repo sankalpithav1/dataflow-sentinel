@@ -6,7 +6,7 @@ import { SeverityBadge, QualityBadge } from "../components/badges";
 import { DataTable } from "../components/DataTable";
 import { Button } from "../components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import { api, triggerDownload } from "../lib/apiClient";
 import { fmtNum, fmtPct } from "../lib/format";
 import { useApp } from "../context/AppContext";
@@ -118,6 +118,7 @@ export default function DataQuality() {
             <>
               <DialogHeader>
                 <DialogTitle className="font-display flex items-center gap-3">{issue.rule}<SeverityBadge severity={issue.severity} /></DialogTitle>
+                <DialogDescription className="sr-only">Affected records and rule details for the {issue.rule} validation on column {issue.column}.</DialogDescription>
               </DialogHeader>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                 {[

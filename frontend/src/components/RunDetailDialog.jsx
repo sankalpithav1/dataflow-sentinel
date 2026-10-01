@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { StatusBadge, SeverityBadge, QualityBadge } from "./badges";
 import { api, triggerDownload } from "../lib/apiClient";
@@ -38,6 +38,7 @@ export function RunDetailDialog({ runId, open, onClose }) {
           <DialogTitle className="font-display flex items-center gap-3">
             {run ? <>Pipeline Run {run.id}<StatusBadge status={run.status} /></> : "Pipeline Run"}
           </DialogTitle>
+          <DialogDescription className="sr-only">Detailed stage-level execution, validation failures and optimization suggestions for this pipeline run.</DialogDescription>
         </DialogHeader>
 
         {loading || !run ? (

@@ -1,0 +1,28 @@
+{
+  "summary": "Full backend + frontend review of DataFlow Sentinel. Wrote and executed 24 pytest tests covering overview, samples, uploads (CSV/JSON/edge cases), profiling, quality rules + failed records export, recommendations, pipeline run (default + custom config), demo/run and demo/interview (10k rows, ~96% quality), runs list and detail, run exports (clean/rejected/report), SQL generation (ROW_NUMBER OVER / PARTITION BY / MERGE / WHEN MATCHED / WHEN NOT MATCHED, BigQuery types), and bigquery/status demo mode. All 24 passed. Frontend: validated Overview (6 KPIs, Pipeline Health, Quality Trend, architecture, Recent Runs, Quality Issues), Header buttons (Run Demo Pipeline navigates to monitor with new run; Interview Demo; Upload Dataset), Data Ingestion (load each sample, CSV upload via file-input, profile button present), Data Profiling (dataset-picker, summary cards, charts, Column Profile table), ETL Pipeline (add-transform, dedup-key-select, run-etl, etl-result, view-run-detail), Data Quality (quality-rules-table, severity-filter, view-failed-{id} opens issue-detail-dialog with download-rejected-btn), Pipeline Monitor (monitor-runs-table with 12+ rows, status-filter, row click opens run-detail-dialog with export-clean/rejected/report), BigQuery SQL (route is /bigquery; generate-sql-btn produces 5 tabs with Copy and .sql download; ROW_NUMBER and MERGE present), Pipeline Runs (runs-history-table with view-run and report-run buttons for each row).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dialogs (RunDetailDialog, IssueDetailDialog)", "issues": ["A11y warning: Missing `Description` or `aria-describedby={undefined}` for Radix DialogContent. Non-blocking but should be addressed by adding DialogDescription."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_dataflow_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional) Add <DialogDescription> or aria-describedby to RunDetailDialog and issue-detail-dialog to clear Radix a11y warnings."
+  ],
+  "critical_code_review_comments": [
+    "engine._indices_for recomputes evaluate() on every call but then re-derives indices independently — the evaluate() call is wasted work. Minor perf nit.",
+    "server.py /api/datasets/upload: CSV decoding uses 'utf-8-sig' with errors='replace', which can mask real encoding issues. Consider surfacing a warning.",
+    "server.py seed() plan hard-codes 13 runs and relies on counting documents to skip reseeding — if a prior partial seed failed mid-way, subsequent restarts will not retry. Consider idempotent seeding on a sentinel doc.",
+    "engine.execute_pipeline computes `rejected_records = n - output_records` which correctly includes dedup rejections; verified via assertion."
+  ],
+  "updated_files": ["/app/backend/tests/__init__.py", "/app/backend/tests/test_dataflow_api.py"],
+  "success_rate": {"backend": "100% (24/24 pytest)", "frontend": "100% of in-scope flows verified"},
+  "test_credentials": "N/A — no authentication",
+  "seed_data_creation": "Backend auto-seeds ~13 historical runs on startup; tests also create TEST_up.csv / TEST_up.json datasets which persist in Mongo (prefixed with TEST_).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Routes: /, /ingestion, /profiling, /etl, /quality, /monitor, /bigquery (NOT /sql), /runs. Nav test-ids use full label kebab-case: nav-overview, nav-data-ingestion, nav-data-profiling, nav-etl-pipeline, nav-data-quality, nav-pipeline-monitor, nav-bigquery-sql, nav-pipeline-runs. BigQuery SQL page requires activeDatasetId (set by loading a sample on /ingestion or picking via dataset-picker). view-failed-{ruleId} buttons appear only for failing rules."
+}
