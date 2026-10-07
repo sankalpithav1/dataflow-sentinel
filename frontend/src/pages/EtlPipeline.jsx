@@ -33,14 +33,17 @@ const STAGES = [
   { key: "Curate", icon: Boxes }, { key: "Load", icon: CloudUpload },
 ];
 
+let _tid = 0;
+const newTransform = (t) => ({ _id: `t${_tid++}`, config: {}, ...t });
+
 function defaultTransforms(schema) {
   const t = [];
   schema.forEach((c) => {
     const n = c.name.toLowerCase();
-    if (n.includes("email") || n.includes("mail")) { t.push({ type: "lowercase", column: c.name, config: {} }); t.push({ type: "trim", column: c.name, config: {} }); }
-    else if (["amount", "price", "total", "cost", "value", "revenue"].some((h) => n.includes(h))) t.push({ type: "round", column: c.name, config: { decimals: 2 } });
-    else if (c.type === "DATE" || (n.includes("date") && !n.includes("update"))) t.push({ type: "parse_date", column: c.name, config: {} });
-    else if (["status", "event_type", "type", "state"].includes(n)) { t.push({ type: "lowercase", column: c.name, config: {} }); t.push({ type: "trim", column: c.name, config: {} }); }
+    if (n.includes("email") || n.includes("mail")) { t.push(newTransform({ type: "lowercase", column: c.name })); t.push(newTransform({ type: "trim", column: c.name })); }
+    else if (["amount", "price", "total", "cost", "value", "revenue"].some((h) => n.includes(h))) t.push(newTransform({ type: "round", column: c.name, config: { decimals: 2 } }));
+    else if (c.type === "DATE" || (n.includes("date") && !n.includes("update"))) t.push(newTransform({ type: "parse_date", column: c.name }));
+    else if (["status", "event_type", "type", "state"].includes(n)) { t.push(newTransform({ type: "lowercase", column: c.name })); t.push(newTransform({ type: "trim", column: c.name })); }
   });
   return t;
 }
@@ -71,7 +74,7 @@ export default function EtlPipeline() {
 
   const updateTransform = (i, patch) => setTransforms((ts) => ts.map((t, j) => (j === i ? { ...t, ...patch } : t)));
   const removeTransform = (i) => setTransforms((ts) => ts.filter((_, j) => j !== i));
-  const addTransform = () => setTransforms((ts) => [...ts, { type: "trim", column: columns[0] || "", config: {} }]);
+  const addTransform = () => setTransforms((ts) => [...ts, newTransform({ type: "trim", column: columns[0] || "" })]);
 
   const runEtl = async () => {
     setRunning(true); setResult(null);
@@ -150,7 +153,7 @@ export default function EtlPipeline() {
               <div className="space-y-2">
                 {transforms.length === 0 && <p className="text-sm text-slate-400 py-4 text-center">No transformations configured. Records will be validated & deduplicated only.</p>}
                 {transforms.map((t, i) => (
-                  <div key={i} className="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5" data-testid={`transform-row-${i}`}>
+                  <div key={t._id} className="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg p-2.5" data-testid={`transform-row-${i}`}>
                     <Select value={t.type} onValueChange={(v) => updateTransform(i, { type: v })}>
                       <SelectTrigger className="w-[190px] bg-white h-9"><SelectValue /></SelectTrigger>
                       <SelectContent className="bg-white">{TRANSFORM_TYPES.map((o) => <SelectItem key={o.v} value={o.v}>{o.l}</SelectItem>)}</SelectContent>
