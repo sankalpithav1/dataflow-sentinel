@@ -83,3 +83,12 @@ android-sdk/
 
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Emergent platform metadata
+.emergent/
+frontend/node_modules/.cache/default-development/0.pack
